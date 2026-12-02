@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkjupwa)?globalThis.webpackChunkjupwa:globalThis.webpackChunkjupwa=[]).push([[736],{736(a,s,e){e.d(s,{SplashScreenWeb:()=>c});var h=e(885);class c extends h.E_{async show(a){}async hide(a){}}}}]);
