@@ -45,7 +45,7 @@ defined('_JEXEC') or die;
 
 final class JUPWA extends CMSPlugin implements SubscriberInterface
 {
-    protected string $jupwa_js_version = '2.8.0';
+    protected string $jupwa_js_version = '2.8.2';
     public int $caching = 0;
 
     /**

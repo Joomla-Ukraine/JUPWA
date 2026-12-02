@@ -13,6 +13,7 @@ minimumReleaseAgeExclude:
   - '@grpc/grpc-js@1.13.6'
   - braces@3.0.4
   - postcss-selector-parser@7.1.6
+  - '@capacitor-firebase/messaging@8.7.0'
 onlyBuiltDependencies:
   - '@firebase/util'
   - '@parcel/watcher'

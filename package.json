@@ -1,7 +1,7 @@
 {
   "name": "jupwa",
   "sideEffects": true,
-  "version": "2.8.0",
+  "version": "2.8.2",
   "description": "JUPWA",
   "private": true,
   "scripts": {
@@ -33,7 +33,7 @@
     "rimraf": "^6.1.4",
     "sass": "^1.108.2",
     "sass-loader": "^17.1.1",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "style-loader": "^4.0.0",
     "svg-sprite-loader": "^6.0.11",
     "svg-transform-loader": "^2.0.13",
@@ -45,8 +45,8 @@
   },
   "dependencies": {
     "@capacitor-community/in-app-review": "^8.0.0",
-    "@capacitor-firebase/messaging": "^8.6.0",
-    "@capacitor/core": "^8.6.2",
+    "@capacitor-firebase/messaging": "^8.7.0",
+    "@capacitor/core": "^8.6.3",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.4",
     "@capawesome/capacitor-settings-launcher": "^0.1.2",
