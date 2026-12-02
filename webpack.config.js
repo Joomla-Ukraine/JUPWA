@@ -32,18 +32,14 @@ const entry = {
         pathinfo: false
     };
 
-const cleanDirs = [
-        '**/packages/plg_system_jupwa/media/jupwa/js/*',
-        '**/packages/plg_system_jupwa/media/jupwa/css/*'
-    ],
-    copyFiles = {
-        patterns: [
-            {
-                from: './src/image',
-                to: './image'
-            }
-        ]
-    };
+const copyFiles = {
+    patterns: [
+        {
+            from: './src/image',
+            to: './image'
+        }
+    ]
+};
 
 const rulesStyle = {
         test: /\.(sa|sc|c)ss$/,
@@ -94,7 +90,7 @@ const rulesStyle = {
     };
 
 const pluginClean = new CleanWebpackPlugin({
-        default: cleanDirs
+        cleanOnceBeforeBuildPatterns: ['js/**/*', 'css/**/*']
     }),
     pluginMiniCss = new MiniCssExtractPlugin({
         filename: `./css/app.[name].${version}.css`,
@@ -156,7 +152,10 @@ const pluginClean = new CleanWebpackPlugin({
     }),
     pluginTerser = new TerserPlugin({
         terserOptions: {
-            compress: true,
+            compress: {
+                passes: 2,
+                pure_funcs: ['console.log']
+            },
             mangle: true,
             format: {
                 comments: false

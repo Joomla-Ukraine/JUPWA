@@ -4,9 +4,9 @@ const advancedPreset = require('cssnano-preset-advanced');
 
 module.exports = {
     plugins: [
-        require('tailwindcss'),
-        require('postcss-merge-rules'),
-        require('postcss-sort-media-queries'),
+        require('postcss-sort-media-queries')({
+            sort: 'mobile-first'
+        }),
         require('cssnano')({
             preset: [
                 advancedPreset,
