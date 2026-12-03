@@ -15,7 +15,9 @@
 
 ## Download
 
-[JUPWA v 2.8.4](https://github.com/Joomla-Ukraine/JUPWA/releases/download/2.8.4/pkg_jupwa_v2.8.4.zip)
+[JUPWA v 2.8.5](https://github.com/Joomla-Ukraine/JUPWA/releases/download/2.8.5/pkg_jupwa_v2.8.5.zip)
+
+[Changelog](changelog.xml)
 
 ## Supported versions
 

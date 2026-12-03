@@ -3,6 +3,25 @@
     <changelog>
         <element>pkg_jupwa</element>
         <type>package</type>
+        <version>2.8.5</version>
+        <new>
+            <item>Included the SEBLOD console plugin for sending article push notifications.</item>
+            <item>Added dropdowns for selecting SEBLOD fields in the administrator interface.</item>
+        </new>
+        <fix>
+            <item>Set Cache-Control to private, no-store for signed-in HTML responses handled by JUPWA.</item>
+            <item>Corrected article links in console push notifications and improved push error handling.</item>
+        </fix>
+        <change>
+            <item>Migrated the system plugin to the Joomla 5 and 6 plugin architecture.</item>
+            <item>Updated the AJAX push plugin and its database installation queries.</item>
+            <item>Refactored the Content and SEBLOD console plugins and updated their translations.</item>
+            <item>Updated PHP and JavaScript dependencies, rebuilt JavaScript and CSS bundles, and updated documentation.</item>
+        </change>
+    </changelog>
+    <changelog>
+        <element>pkg_jupwa</element>
+        <type>package</type>
         <version>2.8.4</version>
         <remove>
             <item>Removed the Capacitor integration for checking native app updates.</item>

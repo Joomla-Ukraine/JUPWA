@@ -2,15 +2,18 @@
 <updates>
     <update>
         <name>JUPWA</name>
-        <description><![CDATA[JUPWA - Progressive Web Application (PWA) for Joomla!.<br />Update to JUPWA @version@ now!<br /><span style="font-size: 85%;">@year@ &copy; Joomla! Ukraine. All rights reserved!</span>]]></description>
+        <description>
+            <![CDATA[JUPWA - Progressive Web Application (PWA) for Joomla!.<br />Update to JUPWA @version@ now!<br /><span style="font-size: 85%;">@year@ &copy; Joomla! Ukraine. All rights reserved!</span>]]></description>
         <element>pkg_jupwa</element>
         <type>package</type>
         <version>@version@</version>
         <infourl title="Joomla! Ukraine">https://github.com/Joomla-Ukraine/JUPWA</infourl>
-        <changelogurl>https://raw.githubusercontent.com/Joomla-Ukraine/JUPWA/refs/heads/main/changelog.xml</changelogurl>
+        <changelogurl>https://raw.githubusercontent.com/Joomla-Ukraine/JUPWA/refs/heads/main/changelog.xml
+        </changelogurl>
         <downloads>
-            <downloadurl type="full"
-                         format="zip">https://github.com/Joomla-Ukraine/JUPWA/releases/download/@version@/pkg_jupwa_v@version@.zip</downloadurl>
+            <downloadurl type="full" format="zip">
+                https://github.com/Joomla-Ukraine/JUPWA/releases/download/@version@/pkg_jupwa_v@version@.zip
+            </downloadurl>
         </downloads>
         <tags>
             <tag>stable</tag>
@@ -20,8 +23,7 @@
         <section>Testing</section>
         <client_id>0</client_id>
         <client>0</client>
-        <targetplatform name="joomla"
-                        version="5\.*|6.*" />
+        <targetplatform name="joomla" version="5\.*|6.*"/>
         <php_minimum>8.1</php_minimum>
         <sha256>@cheksum@</sha256>
     </update>

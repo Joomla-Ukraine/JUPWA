@@ -1,6 +1,6 @@
 <project name="jupwa" default="dist" basedir=".">
 
-    <property name="VERSION" value="2.8.4"/>
+    <property name="VERSION" value="2.8.5"/>
     <property name="JOOMLA" value="5.2"/>
 
     <tstamp>
@@ -71,6 +71,23 @@
         <delete file="${temp}/plg_console_jupwa_content/jupwa_content.xml"/>
         <copy file="${temp}/temp/plg_console_jupwa_content/jupwa_content.xml"
               todir="${temp}/plg_console_jupwa_content"/>
+
+        <!---->
+
+        <copy file="packages/plg_console_jupwa_seblod/jupwa_seblod.xml"
+              todir="${temp}/temp/plg_console_jupwa_seblod">
+            <filterchain>
+                <replacetokens>
+                    <token key="version" value="${VERSION}"/>
+                    <token key="date" value="${DATE}"/>
+                    <token key="year" value="${YEAR}"/>
+                </replacetokens>
+            </filterchain>
+        </copy>
+
+        <delete file="${temp}/plg_console_jupwa_seblod/jupwa_seblod.xml"/>
+        <copy file="${temp}/temp/plg_console_jupwa_seblod/jupwa_seblod.xml"
+              todir="${temp}/plg_console_jupwa_seblod"/>
 
         <!---->
 
@@ -156,10 +173,10 @@
             <fileset dir="${temp}/plg_system_jupwa"/>
         </zip>
 
-        <!--<zip destfile="${build}/packages/plg_console_jupwa_seblod.zip"
+        <zip destfile="${build}/packages/plg_console_jupwa_seblod.zip"
              description="plg_console_jupwa_seblod">
-            <fileset dir="${temp}/plg_console_jupwa_seblod" />
-        </zip>-->
+            <fileset dir="${temp}/plg_console_jupwa_seblod"/>
+        </zip>
 
         <zip destfile="${build}/packages/plg_console_jupwa_content.zip" description="plg_console_jupwa_content">
             <fileset dir="${temp}/plg_console_jupwa_content"/>
