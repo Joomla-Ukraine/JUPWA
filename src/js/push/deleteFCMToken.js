@@ -15,17 +15,13 @@ export async function deleteFCMToken(params = {}) {
         const formData = new FormData();
         formData.append("fcm_token", params.token);
 
-        const response = await wretch(params.urlUnSubscribe)
+        await wretch(params.urlUnSubscribe)
             .headers({
                 "X-CSRF-Token": params.csrfToken
             })
             .body(formData)
             .post()
-            .json();
-
-        if (response?.success !== true) {
-            throw new Error(response?.message || "Error when unsubscribing");
-        }
+            .res();
 
         removeItem(FCM_STORAGE_KEY);
 

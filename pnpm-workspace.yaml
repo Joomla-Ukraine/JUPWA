@@ -13,6 +13,7 @@ minimumReleaseAgeExclude:
   - braces@3.0.4
   - postcss-selector-parser@7.1.6
   - '@capacitor-firebase/messaging@8.7.0'
+  - cssnano@10.1.1
 onlyBuiltDependencies:
   - '@firebase/util'
   - '@parcel/watcher'
