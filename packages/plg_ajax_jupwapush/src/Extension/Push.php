@@ -15,13 +15,13 @@ namespace JU\Plugin\Ajax\JUPWAPush\Extension;
 use DeviceDetector\ClientHints;
 use DeviceDetector\DeviceDetector;
 use Exception;
+use Joomla\CMS\Event\Plugin\AjaxEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Session\Session;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
-use Joomla\Event\Event;
 use Joomla\Event\SubscriberInterface;
 use stdClass;
 
@@ -50,14 +50,14 @@ class Push extends CMSPlugin implements SubscriberInterface
     }
 
     /**
-     * @param \Joomla\Event\Event $event
+     * @param \Joomla\CMS\Event\Plugin\AjaxEvent $event
      *
      * @return void
      *
      * @throws Exception
      * @since 1.0.0
      */
-    public function onAjaxJUPWAPushCheck(Event $event): void
+    public function onAjaxJUPWAPushCheck(AjaxEvent $event): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $app = Factory::getApplication();
@@ -81,7 +81,7 @@ class Push extends CMSPlugin implements SubscriberInterface
             $db->execute();
             $check = $db->getNumRows();
 
-            $event->setArgument('result', $check);
+            $event->updateEventResult($check);
 
         } else {
             $this->returnError($event, Text::_('PLG_AJAX_JUPWAPUSH_ERROR'), 400);
@@ -89,14 +89,14 @@ class Push extends CMSPlugin implements SubscriberInterface
     }
 
     /**
-     * @param \Joomla\Event\Event $event
+     * @param \Joomla\CMS\Event\Plugin\AjaxEvent $event
      *
      * @return void
      *
      * @throws Exception
      * @since 1.0.0
      */
-    public function onAjaxJUPWAPushSubscribe(Event $event): void
+    public function onAjaxJUPWAPushSubscribe(AjaxEvent $event): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $app = Factory::getApplication();
@@ -110,13 +110,17 @@ class Push extends CMSPlugin implements SubscriberInterface
             $chek = $this->checkUser($fcm_token);
 
             if ($chek == 0) {
-                \JUPWA\Push\Push::send(
+                $sendResult = \JUPWA\Push\Push::send(
                     $fcm_token,
                     Text::_('PLG_AJAX_JUPWAPUSH_SUBSCRIBE'),
                     'Тепер ви отримуватимете сповіщення!'
                 );
 
-                $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? null;
+                if (($sendResult['success'] ?? false) !== true) {
+                    $this->returnError($event, Text::_('PLG_AJAX_JUPWAPUSH_SEND_FAILED'), 502);
+                }
+
+                $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
                 $clientHints = ClientHints::factory($_SERVER);
                 $dd = new DeviceDetector(
                     $userAgent,
@@ -139,9 +143,9 @@ class Push extends CMSPlugin implements SubscriberInterface
 
                 $db->insertObject('#__jupwa_push_users', $obj);
 
-                $event->setArgument('result', Text::_('PLG_AJAX_JUPWAPUSH_SUBSCRIBE'));
+                $event->updateEventResult(Text::_('PLG_AJAX_JUPWAPUSH_SUBSCRIBE'));
             } else {
-                $event->setArgument('result', Text::_('PLG_AJAX_JUPWAPUSH_SUBSCRIBED'));
+                $event->updateEventResult(Text::_('PLG_AJAX_JUPWAPUSH_SUBSCRIBED'));
             }
         } else {
             $this->returnError($event, Text::_('PLG_AJAX_JUPWAPUSH_ERROR'), 400);
@@ -149,14 +153,14 @@ class Push extends CMSPlugin implements SubscriberInterface
     }
 
     /**
-     * @param \Joomla\Event\Event $event
+     * @param \Joomla\CMS\Event\Plugin\AjaxEvent $event
      *
      * @return void
      *
      * @throws Exception
      * @since 1.0.0
      */
-    public function onAjaxJUPWAPushUnsubscribe(Event $event): void
+    public function onAjaxJUPWAPushUnsubscribe(AjaxEvent $event): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $app = Factory::getApplication();
@@ -188,7 +192,7 @@ class Push extends CMSPlugin implements SubscriberInterface
                 $this->returnError($event, Text::_('PLG_AJAX_JUPWAPUSH_NOT_UNSUBSCRIBED'), 200);
             }
 
-            $event->setArgument('result', Text::_('PLG_AJAX_JUPWAPUSH_UNSUBSCRIBED'));
+            $event->updateEventResult(Text::_('PLG_AJAX_JUPWAPUSH_UNSUBSCRIBED'));
         } else {
             $this->returnError($event, Text::_('PLG_AJAX_JUPWAPUSH_ERROR'), 400);
         }
@@ -238,7 +242,7 @@ class Push extends CMSPlugin implements SubscriberInterface
     }
 
     /**
-     * @param \Joomla\Event\Event $event
+     * @param \Joomla\CMS\Event\Plugin\AjaxEvent $event
      * @param                        $message
      * @param int $code
      *
@@ -247,13 +251,13 @@ class Push extends CMSPlugin implements SubscriberInterface
      * @since 1.0.0
      */
     protected function returnError(
-        Event $event,
+        AjaxEvent $event,
         $message,
         int $code = 500
     ): void {
         Factory::getApplication()->enqueueMessage($message, 'error');
 
-        $event->setArgument('result', [
+        $event->updateEventResult([
             'success' => false,
             'message' => $message,
             'data' => null,
