@@ -79,7 +79,7 @@ class Console
     {
         $db = Factory::getContainer()->get('DatabaseDriver');
 
-        $query = $db->getQuery(true)
+        $query = $db->createQuery()
             ->delete($db->quoteName('#__jupwa_push_users'))
             ->where($db->quoteName('fcm_token').' = :token')
             ->bind(':token', $token);
@@ -98,7 +98,7 @@ class Console
     public static function tokens(int $user = 0): array
     {
         $db = Factory::getContainer()->get(DatabaseInterface::class);
-        $query = $db->getQuery(true)
+        $query = $db->createQuery()
             ->select($db->quoteName('fcm_token'))
             ->from($db->quoteName('#__jupwa_push_users'))
             ->where($db->quoteName('user_id').' = :user_id')
@@ -121,7 +121,7 @@ class Console
     {
         $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-        $query = $db->getQuery(true);
+        $query = $db->createQuery();
         $query->select(['*']);
         $query->from('#__jupwa_push_orders');
 
