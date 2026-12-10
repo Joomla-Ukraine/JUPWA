@@ -12,6 +12,7 @@ namespace JU\Plugin\Console\JUPWAContent\Console;
 use GuzzleHttp\Exception\GuzzleException;
 use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Language;
 use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -30,16 +31,12 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
  * @since  2.0
- * @property string $nowdate
- * @property \Joomla\CMS\Date\Date $date
- * @property mixed $db
- * @property                                                      $query
- * @property \Joomla\CMS\Language\Language $lang
- * @property \Joomla\CMS\Application\CMSApplicationInterface|null $app
  */
 class JUPWAContentCommand extends AbstractCommand
 {
     use DatabaseAwareTrait;
+
+    private Language $lang;
 
     /**
      * The default command name
@@ -93,12 +90,8 @@ class JUPWAContentCommand extends AbstractCommand
     {
         parent::__construct($name);
 
-        $this->app = Factory::getApplication();
-        $this->db = Factory::getContainer()->get(DatabaseInterface::class);
-        $this->query = $this->db->getQuery(true);
-        $this->date = Factory::getDate();
-        $this->nowdate = $this->date->toSql();
-        $this->lang = $this->app->getLanguage();
+        $this->setDatabase(Factory::getContainer()->get(DatabaseInterface::class));
+        $this->lang = Factory::getApplication()->getLanguage();
     }
 
     /**
@@ -225,14 +218,18 @@ class JUPWAContentCommand extends AbstractCommand
         $catid = $options["catid"];
         $featured = $options["featured"];
 
-        $this->query->select([
+        $db = $this->getDatabase();
+        $query = $db->createQuery();
+
+        $query->select([
             'a.id',
+            'a.catid',
             'a.state',
             'a.alias',
             'a.title',
             'cc.title AS category',
         ]);
-        $this->query->where($this->db->quoteName('a.state').' = '.$this->db->Quote('1'));
+        $query->where($db->quoteName('a.state').' = '.$db->Quote('1'));
 
         $cat_arr = [];
         if ($catid) {
@@ -248,42 +245,39 @@ class JUPWAContentCommand extends AbstractCommand
             }
         }
 
-        if (is_array($catid)) {
-            $this->query->select(['a.catid']);
-        }
-
         if (Multilanguage::isEnabled()) {
-            $this->query->select(['a.language']);
-            $this->query->where(
-                $this->db->quoteName('a.language').' IN ('.$this->db->Quote($this->lang->getTag()).','.$this->db->quote(
+            $query->select(['a.language']);
+            $query->where(
+                $db->quoteName('a.language').' IN ('.$db->Quote($this->lang->getTag()).','.$db->quote(
                     '*'
                 ).')'
             );
         }
 
         if ($featured == 1) {
-            $this->query->select(['a.featured']);
+            $query->select(['a.featured']);
         }
 
-        $this->query->from('#__content AS a');
+        $query->from('#__content AS a');
 
         if (is_array($cat_arr) && count($cat_arr)) {
-            $this->query->where($this->db->quoteName('a.catid').' IN ('.implode(',', $cat_arr).')');
+            $query->where($db->quoteName('a.catid').' IN ('.implode(',', $cat_arr).')');
         }
 
-        $this->query->join('LEFT', '#__categories AS cc ON cc.id = a.catid');
+        $query->join('LEFT', '#__categories AS cc ON cc.id = a.catid');
 
-        $this->query->where($this->db->quoteName('a.featured').' = '.$this->db->Quote($featured));
+        $query->where($db->quoteName('a.featured').' = '.$db->Quote($featured));
 
         $ordering = 'a.created DESC';
         if ($action === 'random') {
             $ordering = 'rand()';
         }
 
-        $this->query->order($ordering);
-        $this->db->setQuery($this->query, 0, 1);
+        $query->order($ordering);
+        $query->setLimit(1);
+        $db->setQuery($query);
 
-        return $this->db->loadObjectList();
+        return $db->loadObjectList();
     }
 
     /**

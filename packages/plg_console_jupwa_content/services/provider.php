@@ -29,7 +29,10 @@ return new class implements ServiceProviderInterface {
     {
         $container->set(PluginInterface::class, function (Container $container) {
             $dispatcher = $container->get(DispatcherInterface::class);
-            $plugin = new JUPWAContent($dispatcher, (array)PluginHelper::getPlugin('console', 'jupwa_content'));
+            $plugin = new JUPWAContent(
+                $dispatcher,
+                (array)PluginHelper::getPlugin('console', 'jupwa_content')
+            );
 
             $plugin->setApplication(Factory::getApplication());
 
