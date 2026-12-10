@@ -21,13 +21,17 @@ export async function sendToken(params = {}) {
         const formData = new FormData();
         formData.append("fcm_token", params.token);
 
-        await wretch(params.urlSubscribe)
+        const response = await wretch(params.urlSubscribe)
             .headers({
                 "X-CSRF-Token": params.csrfToken
             })
             .body(formData)
             .post()
-            .res();
+            .json();
+
+        if (response?.success !== true) {
+            throw new Error(response?.message || "Subscription error");
+        }
 
         setItemWithExpiry(
             FCM_STORAGE_KEY,

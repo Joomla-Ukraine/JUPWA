@@ -33,6 +33,12 @@ export async function unsubscribe(params = {}) {
             return;
         }
 
+        await deleteFCMToken({
+            token,
+            csrfToken,
+            urlUnSubscribe,
+        });
+
         if (unsubscribeButton) {
             unsubscribeButton.hidden = true;
         }
@@ -45,14 +51,8 @@ export async function unsubscribe(params = {}) {
             widgetButton.classList.remove("jupwa-button-subscrided");
         }
 
-        jupwaNotification(lang.unsubscribe);
-
         await deleteToken(messaging);
-        await deleteFCMToken({
-            token,
-            csrfToken,
-            urlUnSubscribe,
-        });
+        jupwaNotification(lang.unsubscribe);
 
     } catch (err) {
         jupwaNotification(err?.message || "Unsubscribe error");
